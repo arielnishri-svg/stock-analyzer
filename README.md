@@ -1,6 +1,6 @@
 # 📊 Stock Analyzer
 
-AI-powered stock research across 30 items in 6 categories, powered by Claude.
+AI-powered stock research across 35 items in 7 categories, powered by Claude.
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/arielnishri-svg/stock-analyzer)
 
@@ -31,7 +31,7 @@ Get a key at [console.anthropic.com](https://console.anthropic.com).
 
 ## What it does
 
-Enter any ticker or company name → Claude searches the web for current data → generates a scored checklist across 6 categories:
+Enter any ticker or company name → Claude searches the web for current data → generates a scored checklist across 7 categories:
 
 - 🔭 Business Fundamentals
 - 💹 Financial Health
@@ -39,6 +39,7 @@ Enter any ticker or company name → Claude searches the web for current data �
 - 🛡️ Risk Factors
 - 🌡️ Market Sentiment
 - 🧩 Portfolio Fit
+- 📉 Technical Analysis
 
 Outputs an overall score (0–100), BUY / HOLD / SELL verdict, key strengths and risks.
 
@@ -89,6 +90,13 @@ Each category scores 0–100. Every item is rated ✅ pass / ⚠️ caution / �
 - *Sector concentration* — how adding this stock changes sector exposure in a typical portfolio
 - *Time horizon match* — whether the thesis requires 1 year or 5+ years to play out
 - *Position size* — liquidity, market cap, bid-ask spread — whether it's practical to size meaningfully
+
+**📉 Technical Analysis**
+- *50-day moving average* — price vs 50-day MA, trend direction and distance
+- *150-day moving average* — price vs 150-day MA, intermediate trend context
+- *200-day moving average* — price vs 200-day MA, long-term trend and key support/resistance
+- *RSI (relative strength)* — 14-day RSI level, overbought/oversold status
+- *Volume trend* — recent volume vs average, accumulation or distribution signals
 
 ---
 
