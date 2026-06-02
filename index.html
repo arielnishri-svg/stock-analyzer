@@ -255,11 +255,12 @@ async function startAnalysis() {
     'Assessing valuation metrics…',
     'Researching risk factors…',
     'Checking market sentiment…',
-    'Compiling 30-point checklist…',
+    'Running technical analysis…',
+    'Compiling 35-point checklist…',
     'Generating verdict…'
   ];
   let msgIdx = 0;
-  const progressSteps = [10, 20, 35, 50, 65, 75, 88, 95];
+  const progressSteps = [10, 20, 32, 45, 58, 70, 82, 92, 97];
   const ticker = setInterval(() => {
     if (msgIdx < messages.length) {
       setProgress(progressSteps[msgIdx], messages[msgIdx]);
@@ -280,7 +281,7 @@ The JSON schema:
   "summary": "<2-3 sentence executive summary of the investment thesis>",
   "categories": [
     {
-      "title": "🏢 BUSINESS FUNDAMENTALS",
+      "title": "🔭 BUSINESS FUNDAMENTALS",
       "score": <0-100>,
       "items": [
         { "status": "✅" | "⚠️" | "❌", "name": "Clear business model", "note": "..." },
@@ -291,7 +292,7 @@ The JSON schema:
       ]
     },
     {
-      "title": "📊 FINANCIAL HEALTH",
+      "title": "💹 FINANCIAL HEALTH",
       "score": <0-100>,
       "items": [
         { "status": "✅" | "⚠️" | "❌", "name": "Revenue growth", "note": "..." },
@@ -302,7 +303,7 @@ The JSON schema:
       ]
     },
     {
-      "title": "💰 VALUATION",
+      "title": "⚖️ VALUATION",
       "score": <0-100>,
       "items": [
         { "status": "✅" | "⚠️" | "❌", "name": "PE ratio vs sector", "note": "..." },
@@ -313,7 +314,7 @@ The JSON schema:
       ]
     },
     {
-      "title": "⚠️ RISK FACTORS",
+      "title": "🛡️ RISK FACTORS",
       "score": <0-100>,
       "items": [
         { "status": "✅" | "⚠️" | "❌", "name": "Regulatory risks", "note": "..." },
@@ -324,7 +325,7 @@ The JSON schema:
       ]
     },
     {
-      "title": "📈 MARKET SENTIMENT",
+      "title": "🌡️ MARKET SENTIMENT",
       "score": <0-100>,
       "items": [
         { "status": "✅" | "⚠️" | "❌", "name": "Analyst ratings", "note": "..." },
@@ -335,7 +336,7 @@ The JSON schema:
       ]
     },
     {
-      "title": "🎯 PORTFOLIO FIT",
+      "title": "🧩 PORTFOLIO FIT",
       "score": <0-100>,
       "items": [
         { "status": "✅" | "⚠️" | "❌", "name": "Investment goals alignment", "note": "..." },
@@ -361,7 +362,7 @@ The JSON schema:
   "risks": ["risk 1", "risk 2", "risk 3"]
 }
 
-Use your best current knowledge. Be specific with real data (actual revenue figures, P/E ratios, etc.) where you know them. Notes should be concise (1 sentence). Be honest — don't make everything green. Be specific with real data (actual revenue figures, P/E ratios, etc.) where you know them. Notes should be concise (1 sentence). Be honest — don't make everything green.`;
+Use your best current knowledge. Be specific with real data (actual revenue figures, P/E ratios, etc.) where you know them. Notes should be concise (1 sentence). Be honest — don't make everything green.`;
 
   try {
     const res = await fetch('https://api.anthropic.com/v1/messages', {
@@ -372,7 +373,7 @@ Use your best current knowledge. Be specific with real data (actual revenue figu
         max_tokens: 8000,
         tools: [{ type: 'web_search_20250305', name: 'web_search' }],
         system: systemPrompt,
-        messages: [{ role: 'user', content: `Analyze this stock for a 30-point due diligence checklist: "${query}". Use web search to get current price, recent financials, analyst targets, and news. Return only JSON.` }]
+        messages: [{ role: 'user', content: `Analyze this stock for a 35-point due diligence checklist: "${query}". Use web search to get current price, recent financials, analyst targets, and news. Return only JSON.` }]
       })
     });
 
